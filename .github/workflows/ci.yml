@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: python3 tools/catalog.py check
+      - run: python3 tools/catalog.py build catalog.json
+
+  # The one required check. Add each new PR job to needs.
+  success:
+    needs: [check]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped')
+        run: exit 1
+      - run: echo ok
+
+  # One release for each push to main. The asset goes up in the same
+  # command that creates the release, so `latest` always has catalog.json.
+  publish:
+    needs: [check]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: publish
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: python3 tools/catalog.py build catalog.json
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="catalog-$(date -u +%Y%m%d-%H%M%S)-${GITHUB_SHA::7}"
+          gh release create "$tag" catalog.json --latest --target "$GITHUB_SHA" \
+            --title "$tag" --notes "Catalog built from $GITHUB_SHA."

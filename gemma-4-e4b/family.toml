@@ -1,0 +1,14 @@
+family = "gemma-4-e4b"
+aliases = ["gemma", "gemma 4", "gemma 4 e4b", "gemma4", "google/gemma-4-E4B-it"]
+license = "apache-2.0"
+gated = false
+
+[[pick]]
+recipe = "recipe.toml"
+tested = []
+
+[pick.needs]
+bytes = 5567248384
+arch = "gemma4"
+tesserax = ">=0.1.0"
+files = ["dense/exlr8-dense-*.safetensors", "dense/exlr8-extra-ple.safetensors", "dense/exlr8-vocab.safetensors"]

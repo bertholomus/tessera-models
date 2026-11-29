@@ -1,0 +1,13 @@
+family = "embeddinggemma-2"
+aliases = ["embeddinggemma", "embedding gemma", "google/embeddinggemma-2"]
+license = "gemma"
+gated = false
+
+[[pick]]
+recipe = "recipe.toml"
+tested = []
+
+[pick.needs]
+bytes = 649609240
+arch = "eg2"
+tesserax = ">=0.1.0"

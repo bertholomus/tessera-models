@@ -1,0 +1,6 @@
+# Qwen/Qwen3.8-27B in BF16, from the upstream repository.
+name = "qwen3.8-27b"
+about = "Qwen3.8 27B in BF16: a large chat model"
+
+[weights]
+hf = "Qwen/Qwen3.8-27B@37561816e66b5b9153b1b64c10968c18c1e6f4a0"

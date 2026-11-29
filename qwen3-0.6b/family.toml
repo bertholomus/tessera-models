@@ -1,0 +1,13 @@
+family = "qwen3-0.6b"
+aliases = ["qwen3 0.6b", "qwen 0.6b", "qwen3 small", "Qwen/Qwen3-0.6B"]
+license = "apache-2.0"
+gated = false
+
+[[pick]]
+recipe = "recipe.toml"
+tested = []
+
+[pick.needs]
+bytes = 1503300328
+arch = "qwen3"
+tesserax = ">=0.1.0"

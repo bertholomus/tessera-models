@@ -1,0 +1,14 @@
+family = "flux2-klein"
+aliases = ["flux", "flux2", "flux 2", "flux klein", "flux2 klein", "black-forest-labs/FLUX.2-klein-4B"]
+license = "apache-2.0"
+gated = false
+
+[[pick]]
+recipe = "recipe.toml"
+tested = []
+
+[pick.needs]
+bytes = 15964212614
+arch = "flux2"
+tesserax = ">=0.1.0"
+files = ["text_encoder/*.safetensors", "transformer/*.safetensors", "vae/*.safetensors"]

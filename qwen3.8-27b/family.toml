@@ -1,0 +1,13 @@
+family = "qwen3.8-27b"
+aliases = ["qwen3.8", "qwen 3.8", "qwen3.8 27b", "qwen 27b", "qwen 27b model", "Qwen/Qwen3.8-27B"]
+license = "apache-2.0"
+gated = false
+
+[[pick]]
+recipe = "recipe.toml"
+tested = []
+
+[pick.needs]
+bytes = 55563006776
+arch = "qwen35"
+tesserax = ">=0.1.0"
