@@ -10,5 +10,5 @@ tested = []
 [pick.needs]
 bytes = 15964212614
 arch = "flux2"
-tesserax = ">=0.1.0"
+tesserax = ">=0.4.8"
 files = ["text_encoder/*.safetensors", "transformer/*.safetensors", "vae/*.safetensors"]

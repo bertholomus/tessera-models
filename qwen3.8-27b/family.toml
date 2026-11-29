@@ -10,4 +10,4 @@ tested = []
 [pick.needs]
 bytes = 55563006776
 arch = "qwen35"
-tesserax = ">=0.1.0"
+tesserax = ">=0.4.8"

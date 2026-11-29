@@ -10,5 +10,5 @@ tested = []
 [pick.needs]
 bytes = 5567248384
 arch = "gemma4"
-tesserax = ">=0.1.0"
+tesserax = ">=0.4.8"
 files = ["dense/exlr8-dense-*.safetensors", "dense/exlr8-extra-ple.safetensors", "dense/exlr8-vocab.safetensors"]
