@@ -1,0 +1,19 @@
+# Qwen/Qwen3.8-27B as exlr8 bit235 trellis codes, tuned for 24 GB Apple Silicon Macs.
+name = "qwen3.8-27b"
+about = "Qwen3.8 27B in exlr8 bit235: 262K context, 4 slots, and native MTP on 24 GB Macs"
+
+[weights]
+hf = "kindlingai/qwen3.8-27b-exlr8-bit235@1ec7bc566c458e88695bd7f11e5b3463c5b67d06"
+
+[serve]
+# 2.350 avg bpw across all 400 dense linears (KLD 0.1216 vs BF16), int4_g32 head,
+# FP8 paged KV, and lossless confidence-gated 1-layer headless MTP.
+manifest = "bit235"
+head_dtype = "int4_g32"
+kv_dtype = "fp8"
+max_model_len = 262144
+kv_cache_tokens = 262144
+slots = 4
+max_batch_rows = 512
+mtp = 7
+spec_adaptive = true
