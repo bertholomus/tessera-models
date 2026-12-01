@@ -4,31 +4,21 @@ license = "tencent-hy-1.0"
 gated = false
 
 [[pick]]
-recipe = "exlr8-bit350-v3-pro6000.toml"
-tested = []
-
-[pick.needs]
-bytes = 72200497260
-arch = "hy4"
-tesserax = ">=0.4.15"
-files = ["dense/*.safetensors", "experts/*.index.safetensors", "experts/*.k3.safetensors"]
-
-[[pick]]
-recipe = "exlr8-bit350-v3-gb10x1.toml"
-tested = []
-
-[pick.needs]
-bytes = 72200497260
-arch = "hy4"
-tesserax = ">=0.4.15"
-files = ["dense/*.safetensors", "experts/*.index.safetensors", "experts/*.k3.safetensors"]
-
-[[pick]]
-recipe = "exlr8-k4-gb10x2.toml"
+recipe = "exlr8-bit350-v3.toml"
 tested = []
 
 [pick.needs]
 bytes = 90845423724
 arch = "hy4"
-tesserax = ">=0.4.15"
+tesserax = ">=0.4.18"
 files = ["dense/*.safetensors", "experts/*.index.safetensors", "experts/*.k4.safetensors"]
+
+[[pick]]
+recipe = "exlr8-k3.toml"
+tested = []
+
+[pick.needs]
+bytes = 72200497260
+arch = "hy4"
+tesserax = ">=0.4.18"
+files = ["dense/*.safetensors", "experts/*.index.safetensors", "experts/*.k3.safetensors"]

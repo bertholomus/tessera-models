@@ -1,0 +1,15 @@
+# Tencent Hy4-flash EXLR8 k3 (BF16 dense, FP8 KV, DFly2) for 80 GB GPUs.
+name = "hy4-flash-k3"
+about = "Hy4-flash EXLR8 k3 (3.00 bpw routed + K4 shared + BF16 dense) at 1M FP8 KV with DFly2"
+
+[weights]
+hf = "kindlingai/Hy4-flash-exlr8-k2-k3-k4@e423a8517d2ea804d40bece8ec4929e6ff7f73b9"
+
+[serve]
+task = "generate"
+manifest = "k3"
+max_model_len = 1048576
+slots = 1
+kv_dtype = "fp8"
+kv_cache_tokens = 1048576
+mtp = 5

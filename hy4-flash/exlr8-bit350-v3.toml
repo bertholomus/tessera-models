@@ -1,0 +1,16 @@
+# Tencent Hy4-flash EXLR8 bit350-v3 (BF16 dense, FP8 KV, DFly2) for 96-128 GB GPUs.
+name = "hy4-flash-bit350-v3"
+about = "Hy4-flash EXLR8 bit350-v3 (3.50 bpw routed + K4 shared + BF16 dense) at 1M FP8 KV with DFly2"
+
+[weights]
+hf = "kindlingai/Hy4-flash-exlr8-k2-k3-k4@e423a8517d2ea804d40bece8ec4929e6ff7f73b9"
+
+[serve]
+# Empirical KL-guided 3.50 bpw routed + K4 shared + BF16 dense (0.2974 KLD vs k4 BF16, 90.13% HF2200 top-1).
+task = "generate"
+manifest = "bit350-v3"
+max_model_len = 1048576
+slots = 1
+kv_dtype = "fp8"
+kv_cache_tokens = 1048576
+mtp = 5
