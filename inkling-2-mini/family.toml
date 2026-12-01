@@ -1,0 +1,20 @@
+family = "inkling-2-mini"
+aliases = [
+    "inkling2-mini",
+    "inkling 2 mini",
+    "inkling-2",
+    "inkling 2",
+    "thinkingmachines/Inkling-2-Mini",
+]
+license = "apache-2.0"
+gated = false
+
+[[pick]]
+recipe = "exlr8-bit225-mac24.toml"
+tested = ["mac-mini-m4"]
+
+[pick.needs]
+bytes = 14950094512
+arch = "inkling2"
+tesserax = ">=0.4.19"
+files = ["experts/exlr8-layer-*.safetensors", "model-nonexperts.safetensors", "dflash2-melded.safetensors"]
