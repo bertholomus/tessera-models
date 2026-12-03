@@ -4,13 +4,23 @@ license = "tencent-hy-1.0"
 gated = false
 
 [[pick]]
-recipe = "exlr8-bit350-v3.toml"
-tested = []
+recipe = "exlr8-k4.toml"
+tested = ["dgx-spark-gb10"]
 
 [pick.needs]
 bytes = 90845423724
 arch = "hy4"
-tesserax = ">=0.4.18"
+tesserax = ">=0.5.1"
+files = ["dense/*.safetensors", "experts/*.index.safetensors", "experts/*.k4.safetensors"]
+
+[[pick]]
+recipe = "exlr8-bit350-v3.toml"
+tested = ["rtx-pro-6000"]
+
+[pick.needs]
+bytes = 90845423724
+arch = "hy4"
+tesserax = ">=0.5.1"
 files = ["dense/*.safetensors", "experts/*.index.safetensors", "experts/*.k4.safetensors"]
 
 [[pick]]
@@ -20,5 +30,5 @@ tested = []
 [pick.needs]
 bytes = 72200497260
 arch = "hy4"
-tesserax = ">=0.4.18"
+tesserax = ">=0.5.1"
 files = ["dense/*.safetensors", "experts/*.index.safetensors", "experts/*.k3.safetensors"]
